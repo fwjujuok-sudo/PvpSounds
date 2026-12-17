@@ -4,7 +4,8 @@
   "version": "${version}",
   "name": "PvP Sounds",
   "description": "Custom sounds for PvP events: player hits, crits, shield disables, XP bottles and specific splash potions. Press G to configure.",
-  "authors": [],
+    "authors": ["Nexus Studios"],
+  "icon": "assets/pvpsounds/icon.png",
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
