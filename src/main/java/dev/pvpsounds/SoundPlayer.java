@@ -3,8 +3,10 @@ package dev.pvpsounds;
 import dev.pvpsounds.config.SoundRule;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.random.Random;
 
 public final class SoundPlayer {
 	private SoundPlayer() {
@@ -28,7 +30,12 @@ public final class SoundPlayer {
 		if (id == null) {
 			return;
 		}
-		MinecraftClient.getInstance().getSoundManager()
-				.play(PositionedSoundInstance.master(SoundEvent.of(id), rule.pitch, rule.volume));
+		MinecraftClient mc = MinecraftClient.getInstance();
+		if (mc.player == null) {
+			return;
+		}
+		// Played at the player's own position so it is always full volume and centered.
+		mc.getSoundManager().play(new PositionedSoundInstance(SoundEvent.of(id), SoundCategory.MASTER,
+				rule.volume, rule.pitch, Random.create(), mc.player.getX(), mc.player.getY(), mc.player.getZ()));
 	}
 }
